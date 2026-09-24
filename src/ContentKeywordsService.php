@@ -37,6 +37,11 @@ class ContentKeywordsService extends SharpApiClient
                 'sharpapi-content-keywords.api_job_status_polling_wait',
                 180)
         );
+        $this->setUseCustomInterval(
+            (bool) config(
+                'sharpapi-content-keywords.api_job_status_use_polling_interval',
+                false)
+        );
         $this->setUserAgent('SharpAPILaravelContentKeywords/1.0.0');
     }
 
@@ -44,11 +49,11 @@ class ContentKeywordsService extends SharpApiClient
      * Generates keywords or tags from the provided text.
      * Perfect for generating SEO keywords or content tags.
      *
-     * @param string $text The text to generate keywords from
-     * @param string|null $language The language for the keywords (optional)
-     * @param int|null $maxQuantity Maximum number of keywords to return (optional)
-     * @param string|null $voiceTone The tone of voice for the keywords (optional)
-     * @param string|null $context Additional context for better keyword generation (optional)
+     * @param  string  $text  The text to generate keywords from
+     * @param  string|null  $language  The language for the keywords (optional)
+     * @param  int|null  $maxQuantity  Maximum number of keywords to return (optional)
+     * @param  string|null  $voiceTone  The tone of voice for the keywords (optional)
+     * @param  string|null  $context  Additional context for better keyword generation (optional)
      * @return string The generated keywords or an error message
      *
      * @throws GuzzleException
