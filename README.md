@@ -55,7 +55,9 @@ $keywords = $service->generateKeywords(
     'technology blog' // optional context
 );
 
-// $keywords will contain a JSON string with the generated keywords
+// generateKeywords() returns a status URL; fetchResults() polls until the job is done
+$job = $service->fetchResults($keywords);
+$list = json_decode($job->getResultJson(), true); // list of keyword strings
 ```
 
 ## Parameters
@@ -89,6 +91,18 @@ The response is a JSON string containing an array of keywords:
   }
 }
 ```
+
+## AI agents (Laravel Boost)
+
+This package ships a [Laravel Boost](https://github.com/laravel/boost) skill, `sharpapi-content-keywords`. It teaches AI coding agents the async submit-then-`fetchResults()` flow, the queued-job recipe, the result shape and the testing approach. Boost 2 or newer is required. In your app:
+
+```bash
+composer require laravel/boost --dev
+php artisan boost:install          # first time
+php artisan boost:update --discover # already using Boost
+```
+
+Select `sharpapi/laravel-content-keywords` when Boost lists the packages it found. The skill loads on demand; no always-on guideline is added.
 
 ## Credits
 
